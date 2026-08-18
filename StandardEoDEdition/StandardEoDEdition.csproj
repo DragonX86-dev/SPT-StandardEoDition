@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net9.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <Version>1.0.0</Version>
+        <Version>1.1.0</Version>
         <Configuration>Release</Configuration>
         <AssemblyName>StandardEodEdition</AssemblyName>
     </PropertyGroup>
@@ -18,9 +18,9 @@
             <DataFiles Include="bin\$(Configuration)\$(TargetFramework)\data\**\*" />
         </ItemGroup>
         <Copy SourceFiles="bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).dll" 
-              DestinationFolder="./build/SPT/user/mods/$(AssemblyName)/" />
+              DestinationFolder="./build/SPT_Runtime/user/mods/$(AssemblyName)/" />
         <Copy SourceFiles="@(DataFiles)" 
-              DestinationFolder="./build/SPT/user/mods/$(AssemblyName)/data/%(RecursiveDir)" 
+              DestinationFolder="./build/SPT_Runtime/user/mods/$(AssemblyName)/data/%(RecursiveDir)" 
               SkipUnchangedFiles="true" Condition="'@(DataFiles)' != ''" />
     </Target>
 
@@ -31,9 +31,9 @@
     </Target>
 
     <ItemGroup>
-        <PackageReference Include="SPTarkov.Common" Version="4.0.6" />
-        <PackageReference Include="SPTarkov.DI" Version="4.0.6" />
-        <PackageReference Include="SPTarkov.Server.Core" Version="4.0.6" />
+        <PackageReference Include="SPTarkov.Common" Version="4.1.2" />
+        <PackageReference Include="SPTarkov.DI" Version="4.1.2" />
+        <PackageReference Include="SPTarkov.Server.Core" Version="4.1.2" />
     </ItemGroup>
 
     <ItemGroup>
@@ -55,6 +55,10 @@
       <None Update="data\usec_inventory.json">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="dist\" />
     </ItemGroup>
 
 </Project>
